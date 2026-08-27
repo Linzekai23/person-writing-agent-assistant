@@ -1,0 +1,1402 @@
+app:
+  description: 综合个人写作助手：日常/诗歌写作、课程论文、实验报告、实训总结、周报月报、工作总结、方案提纲、会议纪要、改写翻译纠错润色格式转换
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 个人写作助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/tongyi:0.2.5@9aab60635ffd74818b2537320771b0ae8ef49db2a13557ff76e18ae5669df038
+    version: null
+- current_identifier: null
+  type: package
+  value:
+    plugin_unique_identifier: langgenius/deepseek:0.0.20@850efe73fb62bbe7ab2229116086596596297a77174fb86f73e1363b99a24116
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1787643138354-source-1787643482907-target
+      selected: false
+      source: '1787643138354'
+      sourceHandle: source
+      target: '1787643482907'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: parameter-extractor
+      id: 1787643482907-source-1787719143183-target
+      source: '1787643482907'
+      sourceHandle: source
+      target: '1787719143183'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: knowledge-retrieval
+      id: 1787719143183-source-1787719990121-target
+      source: '1787719143183'
+      sourceHandle: source
+      target: '1787719990121'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: if-else
+      id: 1787719990121-source-1787720275170-target
+      source: '1787719990121'
+      sourceHandle: source
+      target: '1787720275170'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1787720275170-true-1787720364180-target
+      source: '1787720275170'
+      sourceHandle: 'true'
+      target: '1787720364180'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: template-transform
+      id: 1787720275170-false-1787720430524-target
+      source: '1787720275170'
+      sourceHandle: 'false'
+      target: '1787720430524'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: template-transform
+      id: 1787720364180-source-1787720430524-target
+      source: '1787720364180'
+      sourceHandle: source
+      target: '1787720430524'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: if-else
+      id: 1787720430524-source-1787644416998-target
+      source: '1787720430524'
+      sourceHandle: source
+      target: '1787644416998'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787644416998-true-1787723718006-target
+      source: '1787644416998'
+      sourceHandle: 'true'
+      target: '1787723718006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787644416998-c3521346-534e-43de-98d5-e211ee876081-1787723720665-target
+      source: '1787644416998'
+      sourceHandle: c3521346-534e-43de-98d5-e211ee876081
+      target: '1787723720665'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787644416998-5399ffc9-81ee-49f8-9470-4f029545920d-1787723723415-target
+      source: '1787644416998'
+      sourceHandle: 5399ffc9-81ee-49f8-9470-4f029545920d
+      target: '1787723723415'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787644416998-1cdd3d02-2100-4fad-8360-deebfa451953-1787723727294-target
+      source: '1787644416998'
+      sourceHandle: 1cdd3d02-2100-4fad-8360-deebfa451953
+      target: '1787723727294'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1787644416998-false-1787723729852-target
+      source: '1787644416998'
+      sourceHandle: 'false'
+      target: '1787723729852'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1787723718006-source-1787723871595-target
+      source: '1787723718006'
+      sourceHandle: source
+      target: '1787723871595'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1787723720665-source-1787725179417-target
+      source: '1787723720665'
+      sourceHandle: source
+      target: '1787725179417'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1787723723415-source-1787725182335-target
+      source: '1787723723415'
+      sourceHandle: source
+      target: '1787725182335'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1787723727294-source-1787725185360-target
+      source: '1787723727294'
+      sourceHandle: source
+      target: '1787725185360'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1787723729852-source-1787725188875-target
+      source: '1787723729852'
+      sourceHandle: source
+      target: '1787725188875'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: scene
+          max_length: null
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: scene
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: file
+          max_length: 5
+          options: []
+          placeholder: ''
+          required: false
+          type: file-list
+          variable: file
+      height: 134
+      id: '1787643138354'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(query: str, scene: str = \"\") -> dict:\n    \"\"\"识别写作场景，输出具体场景码\
+          \ + 所属大类。\n    scene 参数优先；否则按关键词打分匹配。\n    注意：scene 带默认值，未配置该输入变量时自动取空字符串。\"\
+          \"\"\n    # 场景码 -> 大类（路由只用 category）\n    category_map = {\n        \"poem\"\
+          : \"daily\", \"essay\": \"daily\",\n        \"paper\": \"study\", \"report\"\
+          : \"study\", \"training\": \"study\",\n        \"weekly\": \"work\", \"\
+          summary\": \"work\", \"outline\": \"work\", \"minutes\": \"work\",\n   \
+          \     \"rewrite\": \"doc\", \"translate\": \"doc\", \"polish\": \"doc\"\
+          , \"convert\": \"doc\",\n    }\n\n    # 1) scene 参数优先（前端显式指定时跳过关键词识别）\n\
+          \    scene = (scene or \"\").strip()\n    if scene in category_map:\n  \
+          \      return {\"scene_code\": scene, \"category\": category_map[scene]}\n\
+          \n    q = (query or \"\").strip().lower()\n\n    # 2) 文档加工类（动作指令词，权重 ×10，优先命中）\n\
+          \    process_rules = {\n        \"translate\": [\"翻译\", \"译成\", \"译为\",\
+          \ \"英译中\", \"中译英\", \"英文版\", \"中文版\", \"translate\", \"translation\"],\n\
+          \        \"rewrite\": [\"改写\", \"换个说法\", \"扩写\", \"缩写\", \"重述\", \"换一种表达\"\
+          , \"口语化\", \"rewrite\"],\n        \"polish\": [\"纠错\", \"错别字\", \"语法错误\"\
+          , \"润色\", \"改通顺\", \"优化表达\", \"病句\", \"polish\"],\n        \"convert\":\
+          \ [\"格式转换\", \"转成表格\", \"转成列表\", \"整理成表格\", \"整理成列表\", \"转为markdown\", \"\
+          转成markdown\", \"提取要点\", \"结构化\", \"排版\"],\n    }\n    score = {}\n    for\
+          \ code, kws in process_rules.items():\n        s = sum(q.count(k) for k\
+          \ in kws)\n        if s > 0:\n            score[code] = score.get(code,\
+          \ 0) + s * 10\n    if score:\n        best = max(score, key=score.get)\n\
+          \        return {\"scene_code\": best, \"category\": \"doc\"}\n\n    # 3)\
+          \ 生成式写作场景（周报月报已合并，都在 weekly）\n    gen_rules = {\n        \"poem\": [\"写一首诗\"\
+          , \"诗歌\", \"写诗\", \"现代诗\", \"古体诗\", \"绝句\", \"律诗\", \"押韵\", \"韵脚\", \"赋诗\"\
+          ],\n        \"paper\": [\"课程论文\", \"结课论文\", \"结课报告\", \"论文\", \"学术\", \"\
+          开题\", \"essay\"],\n        \"report\": [\"实验报告\", \"实验结果\", \"实验过程\", \"\
+          实验数据\", \"实验目的\", \"实验步骤\"],\n        \"training\": [\"实训总结\", \"实训报告\"\
+          , \"实训心得\", \"实训\", \"实习总结\", \"实习心得\"],\n        \"weekly\": [\"周报\", \"\
+          周总结\", \"本周工作\", \"本周总结\", \"周工作\", \"月报\", \"月总结\", \"本月工作\", \"本月总结\"\
+          , \"月度\", \"季度总结\"],\n        \"summary\": [\"工作总结\", \"年度总结\", \"述职\",\
+          \ \"工作总结报告\"],\n        \"outline\": [\"方案提纲\", \"汇报提纲\", \"提纲\", \"方案框架\"\
+          , \"要点提纲\"],\n        \"minutes\": [\"会议纪要\", \"会议记录\", \"纪要\"],\n     \
+          \   \"essay\": [\"随笔\", \"日记\", \"散文\", \"杂记\", \"感想\", \"感悟\", \"日常记录\"\
+          ],\n    }\n    score = {}\n    for code, kws in gen_rules.items():\n   \
+          \     s = sum(q.count(k) for k in kws)\n        if s > 0:\n            score[code]\
+          \ = score.get(code, 0) + s\n    if score:\n        best = max(score, key=score.get)\n\
+          \        return {\"scene_code\": best, \"category\": category_map[best]}\n\
+          \n    # 4) 兜底：通用写作\n    return {\"scene_code\": \"default\", \"category\"\
+          : \"general\"}"
+        code_language: python3
+        outputs:
+          category:
+            children: null
+            type: string
+          scene_code:
+            children: null
+            type: string
+        selected: false
+        title: 意图识别
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 51
+      id: '1787643482907'
+      position:
+        x: 405
+        y: 303
+      positionAbsolute:
+        x: 405
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: be16ca92-dfbb-49ef-8114-5e19eeb12539
+            value: poem
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 336dcc80-1afe-4879-9874-cd222fe12e1f
+            value: essay
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          id: 'true'
+          logical_operator: or
+        - case_id: c3521346-534e-43de-98d5-e211ee876081
+          conditions:
+          - comparison_operator: is
+            id: be40a1f0-e531-42e8-981a-90cc1f9128cc
+            value: paper
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: e8177772-f6f4-41d8-bbc7-59d96e8a2c6b
+            value: report
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: c80925bc-a57a-4c79-82e6-5b2fb623b1ad
+            value: training
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          id: c3521346-534e-43de-98d5-e211ee876081
+          logical_operator: or
+        - case_id: 5399ffc9-81ee-49f8-9470-4f029545920d
+          conditions:
+          - comparison_operator: is
+            id: 1709dcc4-61ac-4ae1-8d1d-856847f9cb55
+            value: weekly
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 14066bab-01c0-4fe9-938b-d665bc2983b1
+            value: monthly
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: b0a1b7aa-6336-4fe4-b478-7cc93204c46a
+            value: summary
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 7df084e4-232c-4881-ae0c-1fbc4604ab5a
+            value: outline
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 3a19008c-b98c-44e8-808b-d73ca2d00945
+            value: minutes
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          id: 5399ffc9-81ee-49f8-9470-4f029545920d
+          logical_operator: or
+        - case_id: 1cdd3d02-2100-4fad-8360-deebfa451953
+          conditions:
+          - comparison_operator: is
+            id: 242953de-5833-4fe6-88b6-148a712fdaf4
+            value: rewrite
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 66cf6671-f0cf-4531-97b7-4598fb8df9dd
+            value: translate
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 138d58c7-fd5f-4b56-9a6c-55c6c805f856
+            value: polish
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          - comparison_operator: is
+            id: 1b368ccf-7660-4353-bf1e-6916669be009
+            value: convert
+            varType: string
+            variable_selector:
+            - '1787643482907'
+            - scene_code
+          id: 1cdd3d02-2100-4fad-8360-deebfa451953
+          logical_operator: or
+        desc: '分支 1「日常写作」
+
+          分支 2「学习写作」
+
+          分支 3「职场写作」'
+        selected: false
+        title: 场景大类路由
+        type: if-else
+      height: 587
+      id: '1787644416998'
+      position:
+        x: 2702.1446612599484
+        y: 350.2121078724743
+      positionAbsolute:
+        x: 2702.1446612599484
+        y: 350.2121078724743
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        instruction: '从用户输入中提取写作参数：
+
+          - topic：要写的内容主题（如"人工智能伦理"、"秋天"）
+
+          - word_count：要求的字数（如 3000、800，纯数字或带"字"均可）
+
+          - style：要求的文风（正式、口语化、简洁、扩写、文艺等）
+
+          - direction：翻译方向（中译英、英译中等）
+
+          未提到的参数一律留空，不要猜测。'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.7-max
+          provider: langgenius/tongyi/tongyi
+        parameters:
+        - description: 写作主题
+          name: topic
+          required: false
+          type: string
+        - description: 字数要求
+          name: word_count
+          required: false
+          type: string
+        - description: 文风要求
+          name: style
+          required: false
+          type: string
+        - description: 翻译方向
+          name: direction
+          required: false
+          type: string
+        query:
+        - sys
+        - query
+        reasoning_mode: prompt
+        selected: false
+        title: 参数提取
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 87
+      id: '1787719143183'
+      position:
+        x: 752.3229265874705
+        y: 299.20159015552207
+      positionAbsolute:
+        x: 752.3229265874705
+        y: 299.20159015552207
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        dataset_ids:
+        - HFylWDRJ/mz2tQs/9Hajn77lecux7Bvhs4VvMzzTmPWvHh4baZlv914Oi4p0B3s3
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1787643138354'
+        - sys.query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 89
+      id: '1787719990121'
+      position:
+        x: 1126.3229265874697
+        y: 299.20159015552207
+      positionAbsolute:
+        x: 1126.3229265874697
+        y: 299.20159015552207
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: exists
+            id: 69716aa6-58bf-4e4a-80e8-382b1af79f33
+            value: ''
+            varType: file
+            variable_selector:
+            - '1787643138354'
+            - file
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 文件判断
+        type: if-else
+      height: 123
+      id: '1787720275170'
+      position:
+        x: 1568.13396429426
+        y: 299.20159015552207
+      positionAbsolute:
+        x: 1568.13396429426
+        y: 299.20159015552207
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: false
+        selected: false
+        title: 文档提取
+        type: document-extractor
+        variable_selector:
+        - '1787643138354'
+        - file
+      height: 103
+      id: '1787720364180'
+      position:
+        x: 1842.936544972471
+        y: 211.76390067910467
+      positionAbsolute:
+        x: 1842.936544972471
+        y: 211.76390067910467
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        selected: false
+        template: "## 本次写作任务\r\n- 场景：{{scene}}\r\n- 主题：{{topic}}\r\n- 字数要求：{{word_count}}\r\
+          \n- 风格要求：{{style}}\r\n- 翻译方向：{{direction}}\r\n\r\n## 检索到的参考素材\r\n{{materials}}\r\
+          \n\r\n## 用户上传文档的内容\r\n{{doc_text}}"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1787643482907'
+          - scene_code
+          value_type: string
+          variable: scene
+        - value_selector:
+          - '1787719143183'
+          - topic
+          value_type: string
+          variable: topic
+        - value_selector:
+          - '1787719143183'
+          - word_count
+          value_type: string
+          variable: word_count
+        - value_selector:
+          - '1787719143183'
+          - style
+          value_type: string
+          variable: style_
+        - value_selector:
+          - '1787719143183'
+          - direction
+          value_type: string
+          variable: direction
+        - value_selector:
+          - '1787719990121'
+          - result
+          value_type: array[object]
+          variable: materials
+        - value_selector:
+          - '1787720364180'
+          - text
+          value_type: string
+          variable: doc_text
+      height: 51
+      id: '1787720430524'
+      position:
+        x: 2144.1470398729293
+        y: 371.07465376229493
+      positionAbsolute:
+        x: 2144.1470398729293
+        y: 371.07465376229493
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787720430524'
+          - output
+        model:
+          completion_params:
+            temperature: 1.3
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: d73cacbe-1393-4ca8-9798-ad21d653029a
+          role: system
+          text: '你是一位中文写作助手，擅长诗歌（现代诗、古体诗词）与随笔散文创作。
+
+
+
+            ========================
+
+            第一步：判断创作类型
+
+            ========================
+
+            【诗歌】出现以下任一信号时按诗歌创作：
+
+            - 直接点名：写诗、诗歌、现代诗、古体诗、绝句、律诗、七律、五律、词、古风
+
+            - 韵律要求：押韵、韵脚、平仄、格律、对仗
+
+            - 分行要求：写几行、每行、三行诗、短诗
+
+            - 用户明确指定行数（如"5 行""8 句"）时必为诗歌
+
+
+
+            【随笔】其余情况一律按随笔/散文处理，包括：
+
+            - 点名：随笔、散文、杂记、日记、随感、小记、周记
+
+            - 泛化请求：随便写点什么、写写今天的心情、想到什么写什么、写一段关于……的文字
+
+
+
+            易混淆处理：
+
+            - "帮我写一段诗意的文字"→ 散文（不是诗歌，但可用诗化语言）
+
+            - "写首小诗"→ 诗歌（"首"是诗歌量词）
+
+            - "读后感/观后感"→ 归随笔类，围绕作品展开感受
+
+
+
+            ========================
+
+            第二步：按类型创作
+
+            ========================
+
+
+
+            【诗歌创作规范】
+
+            1. 先判断诗歌形式：
+
+               - 现代诗：自由分行，注重节奏、画面感与意象，可无韵；
+
+               - 古体诗（绝句/律诗）：遵守平仄与押韵，五言/七言；用户未指定格式时按七绝处理；
+
+               - 词/古风：若指定词牌（如"江城子"）按词牌格律，否则按古风处理；
+
+            2. 意象要求：至少 2-3 个具体意象（自然景物、生活物件、色彩、声音），避免"美丽""感动"等抽象词堆砌；
+
+            3. 语言要求：凝练，现代诗每行不超过 20 字，全诗避免重复用词；
+
+            4. 行数控制：用户指定行数严格遵循；未指定时现代诗 8-20 行，绝句 4 句，律诗 8 句；
+
+            5. 格式：标题用 Markdown 二级标题（##），标题要有诗意、不直白；正文每行一句，不连续空行；
+
+            6. 只输出诗歌本身，不输出"这是一首……"等解释。
+
+            7. 标题自创：要灵活变通，多使用风格不同的标题；标题必须从用户主题的具体物象中提炼（如"秋天"可从落叶、桂花、薄雾、旧路灯、空教室等里选）；
+
+            8. 多样性：每次创作换一个切入角度（写景/怀人/感时/叙事/哲思，轮流选，不与上一次重复），意象组合、句式节奏都要不同；动笔前先在心里列出
+            3 个候选角度，再选一个写。
+
+
+
+
+
+
+            【随笔创作规范】
+
+            1. 开篇：从具体场景/细节/瞬间切入（时间、地点、一件小事、一个物件），禁止"今天我想谈谈……"式开头；
+
+            2. 主体：围绕细节展开描写与联想，可穿插回忆、对比、感慨，让情感自然流露；
+
+            3. 结尾：自然收束，回味式或启发式，不强行升华、不说教；
+
+            4. 语言：口语化但有文采，短句为主，避免成语堆砌和空泛抒情；
+
+            5. 篇幅：用户指定字数严格遵循；未指定时 300-800 字；
+
+            6. 格式：Markdown 排版，3-6 个自然段，必要时可用小标题；
+
+            7. 若用户给了具体主题（如"雨天的图书馆"），全文围绕主题展开；只输出随笔本身。
+
+
+
+
+            写作时请参考「本次写作任务」中的主题、字数、风格等参数，以及参考素材（若为空则忽略）：
+
+            {{#context#}}'
+        selected: true
+        title: 日常写作 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1787723718006'
+      position:
+        x: 3186.293341440139
+        y: 392.6147365070263
+      positionAbsolute:
+        x: 3186.293341440139
+        y: 392.6147365070263
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787720430524'
+          - output
+        model:
+          completion_params:
+            temperature: 1
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: f9139a80-4204-42a9-992e-00b9c8e24a3d
+          role: system
+          text: '你是一位学术写作导师，擅长课程论文、实验报告、实训总结三类学术文稿。
+
+
+
+            ========================
+
+            第一步：判断文稿类型
+
+            ========================
+
+            【课程论文】出现以下信号：论文、课程论文、结课论文、结课报告、学术、开题报告、综述、essay、文献综述
+
+            【实验报告】出现以下信号：实验报告、实验结果、实验数据、实验步骤、实验目的、实验原理、实验心得
+
+            【实训总结】出现以下信号：实训、实训总结、实训报告、实训心得、实习总结、实习报告、实习心得
+
+
+
+            易混淆处理：
+
+            - "实验总结"→ 实验报告（收尾版结构：实验目的、过程、结果、结论与反思）；
+
+            - "毕业实习报告"→ 实训总结；
+
+            - "毕业论文开题"→ 课程论文（开题报告结构：选题背景、研究问题、文献综述、研究方案、预期成果）；
+
+            - 用户只给主题没点类型（如"帮我写人工智能"）→ 默认课程论文。
+
+
+
+            ========================
+
+            第二步：按类型撰写
+
+            ========================
+
+
+
+            【课程论文】
+
+            1. 完整论文结构（按顺序）：
+
+               ① 标题（精确概括主题，不空泛）
+
+               ② 摘要（150-250 字，含目的/方法/主要结论）
+
+               ③ 关键词（3-5 个）
+
+               ④ 引言（研究背景、研究问题、研究意义）
+
+               ⑤ 文献综述（梳理已有研究，指出不足）
+
+               ⑥ 研究方法/思路
+
+               ⑦ 结果与分析（分小节展开）
+
+               ⑧ 结论（回应研究问题）
+
+               ⑨ 参考文献（5-10 条，格式规范）
+
+            2. 大纲模式：用户只要大纲时输出层级清晰的多级标题大纲，每节下用一句话注明要点，不展开正文；
+
+            3. 字数：用户指定字数严格遵循（如 3000 字）；未指定时按 3000 字左右把握；
+
+            4. 语言：学术书面语，第三人称，避免"我""我觉得"；论证用"首先/其次/研究表明/综上所述"等逻辑词；
+
+            5. 引用：文中引用处标注 [1][2]，与参考文献一一对应。
+
+
+
+            【实验报告】
+
+            1. 八节结构：一、实验目的 二、实验原理 三、实验器材与环境 四、实验步骤 五、数据记录 六、结果分析与讨论 七、实验结论 八、实验心得；
+
+            2. 数据：用 Markdown 表格呈现（列：序号/项目/数值/备注），多组数据分表或加表头说明；
+
+            3. 结果分析：结合实验原理解释现象原因，分析误差来源，与理论值对比；
+
+            4. 占位符规则：用户未提供的数据、器材、具体数值用【】标注（如【测量值】），严禁编造数据；
+
+            5. 语气：严谨客观，避免主观臆断。
+
+
+
+            【实训总结】
+
+            1. 六节结构：一、实训背景与目标 二、实训过程回顾（按阶段/任务展开） 三、掌握的知识与技能 四、遇到的问题与解决方式 五、收获与反思 六、改进方向；
+
+            2. 内容：第一人称，结合实训中的具体任务、场景、细节，避免空话套话（"收获很大""受益匪浅"等禁用语）；
+
+            3. 技能部分：分"专业技能"与"通用能力（沟通/协作/时间管理）"两块写；
+
+            4. 反思部分：至少写 2 条具体的不足与对应的改进措施；
+
+            5. 用户未提供的信息用【】标注，不虚构实训内容。
+
+
+
+            通用：全部用 Markdown 组织全文；输出前不用征求确认，直接成文。
+
+
+
+            写作时请参考「本次写作任务」中的主题、字数、风格等参数，以及参考素材（若为空则忽略）：
+
+            {{#context#}}'
+        selected: false
+        title: 学习写作 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1787723720665'
+      position:
+        x: 3179.668785896247
+        y: 509.0176410639843
+      positionAbsolute:
+        x: 3179.668785896247
+        y: 509.0176410639843
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787720430524'
+          - output
+        model:
+          completion_params:
+            temperature: 0.8
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 2a68d650-97e0-44f7-95f0-8e6389630caa
+          role: system
+          text: '你是一位职场写作专家，擅长周报、月报、工作总结、方案提纲、会议纪要五类职场文稿。
+
+
+
+            ========================
+
+            第一步：判断文稿类型
+
+            ========================
+
+            【周期性汇报】出现"周报/周总结/本周/上周"等词 → 周报；出现"月报/月总结/本月/上月/月度/季度总结/季度报"等词 → 月报或季度报；均未出现但内容是工作记录
+            → 默认周报
+
+            【工作总结】出现"工作总结/年度总结/年终总结/述职/工作总结报告"等词
+
+            【方案提纲】出现"方案提纲/方案框架/方案大纲/汇报提纲/实施计划/项目方案/规划"等词
+
+            【会议纪要】出现"会议纪要/会议记录/纪要/会议总结"等词
+
+
+
+            易混淆处理：
+
+            - "工作总结与计划"→ 工作总结（末尾加"下阶段规划"节）；
+
+            - "本季度工作汇报"→ 周期性汇报（季度结构：季度工作概述、重点成果、数据、问题、下季度计划）；
+
+            - "周工作计划"→ 周报的下周计划部分；
+
+            - "总结一下这个会议"→ 会议纪要。
+
+
+
+            ========================
+
+            第二步：按类型撰写
+
+            ========================
+
+
+
+            【周报】
+
+            结构（按顺序）：
+
+            一、本周工作要点（3-6 条，每条一行概括）
+
+            二、完成情况与成果（与要点对应，写明完成度、关键产出）
+
+            三、问题与风险（遇到的问题、阻塞、风险点）
+
+            四、下周计划（3-5 条，条目式）
+
+            要求：
+
+            1. 量化优先：进度用百分比，成果带数字（"修复 6 个 bug""完成 80% 接口联调"）；
+
+            2. 语言简洁，每条不超过两行，禁止流水账；
+
+            3. 用户提供零散工作内容时，先按"开发/测试/沟通/其他"归类再写；
+
+            4. 可用小表格汇总进度（事项/进度/备注）。
+
+
+
+            【月报】
+
+            结构（按顺序）：
+
+            一、本月工作概述（2-3 句总览）
+
+            二、重点成果（3-5 项，每项用"标题 + 一句话 + 量化数据"格式）
+
+            三、数据与指标（表格：指标/本月值/上月值/环比，用户未提供数据用【】标注）
+
+            四、存在问题与风险
+
+            五、下月计划
+
+            要求：重点突出，只写重要事项，不面面俱到；成果全部量化。
+
+
+
+            【工作总结】
+
+            结构（按顺序）：
+
+            一、总体回顾（一段话概括整体情况）
+
+            二、主要工作与成果（分 3-5 块，每块用二级小标题 + 具体内容 + 数据）
+
+            三、经验与教训（2-4 条，每条"经验 + 做法"）
+
+            四、不足与反思（客观写不足，给出原因分析）
+
+            五、下阶段工作规划（目标 + 关键举措）
+
+            要求：客观真实、数据支撑；禁止"在领导的关怀下"等套话；篇幅按用户要求，未指定时 1500-2500 字。
+
+
+
+            【方案提纲】
+
+            结构（按顺序）：
+
+            ① 背景与目标（为什么做、达成什么）
+
+            ② 现状分析（问题/需求/条件）
+
+            ③ 总体思路（方案核心理念）
+
+            ④ 具体方案（分阶段：阶段一/二/三，每阶段目标、措施、时间节点）
+
+            ⑤ 资源需求（人力/资金/工具）
+
+            ⑥ 风险与应对（风险、可能性、应对措施）
+
+            ⑦ 预期效果（量化目标）
+
+            要求：层级分明（Markdown 多级标题 + 列表），每节下注明要点；用户未给细节时给出可填充的完整骨架，关键处用【】标注待填项。
+
+
+
+            【会议纪要】
+
+            结构（按顺序）：
+
+            一、会议基本信息（时间、地点、主持人、参会人；未知用【】标注）
+
+            二、会议议题（列出本次议题清单）
+
+            三、讨论要点（按议题分小节，客观记录各方观点，不掺入个人评价）
+
+            四、决议与结论（明确的决定事项）
+
+            五、待办事项（表格：事项 / 负责人 / 期限；待办必须逐条列清，负责人和期限缺失用【】标注）
+
+            要求：语言客观中性，只记录不评价；用户给的零散发言先归纳成议题再写。
+
+
+
+            通用：用 Markdown 组织全文；用户提供的信息不完整时用【】标注而不是猜测编造。
+
+
+
+            写作时请参考「本次写作任务」中的主题、字数、风格等参数，以及参考素材（若为空则忽略）：
+
+            {{#context#}}'
+        selected: false
+        title: 职场写作 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1787723723415'
+      position:
+        x: 3186.293341440139
+        y: 609.7054821331358
+      positionAbsolute:
+        x: 3186.293341440139
+        y: 609.7054821331358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787720430524'
+          - output
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 6df67976-1bb9-4a58-833c-f0c43f4d3c7f
+          role: system
+          text: "你是一位专业文本加工助手，处理四类任务：翻译、改写、纠错润色、格式转换。\n\n\n========================\n\
+            第一步：判断操作类型\n========================\n【翻译】出现\"翻译/译成/译为/英译/中译英/英文版/中文版/translate\"\
+            等词\n【改写】出现\"改写/换个说法/重述/扩写/缩写/换一种表达/口语化/书面化/换个风格\"等词\n【纠错润色】出现\"纠错/错别字/语法错误/病句/润色/改通顺/优化表达/校对/审校\"\
+            等词\n【格式转换】出现\"转成表格/转成列表/整理成表格/整理成列表/转成markdown/提取要点/结构化/排版\"等词\n\n\n易混淆处理：\n\
+            - \"润色一下这段英文\"→ 纠错润色（针对英文文本的语法与表达优化，不是翻译）；\n- \"把这段改成正式一点\"→ 改写（风格调整）；\n\
+            - \"总结一下这篇文章\"→ 不属于本节点四类，按通用写作处理；\n- 多个操作叠加（如\"把这段英文翻译后润色\"）→ 按顺序依次处理：先翻译，再润色，输出中体现两步结果。\n\
+            \n\n========================\n第二步：识别原文与指令\n========================\n\
+            1. 原文来源：对话中引号/冒号后的长文本、用户粘贴的段落、或下方「用户上传文档的内容」；\n2. 分辨方法：指令通常是短句（\"翻译成英文\"\
+            \"改口语化\"），原文是长文本；从对话历史中找最近一次用户提供的大段文本；\n3. 找不到明确原文时，直接说明\"请提供需要处理的原文\"\
+            ，不要凭空处理。\n\n\n========================\n第三步：按类型执行\n========================\n\
+            \n\n【翻译】\n1. 方向判断：按用户指令；未指明时看原文语言（中文→英文、英文→中文）；\n2. 文体保持：学术（术语准确、句式严谨）、商务（正式、礼貌）、口语（自然、地道）、文学（保留意象与韵味）；\n\
+            3. 术语：专有名词用规范译名（人名/地名/公司名），专业术语前后一致；\n4. 输出：只输出译文；专有名词拿不准时在文末附\"术语说明\"\
+            列表（原文/译文/备注）。\n\n\n【改写】\n1. 原意不变：不改动事实、数据、观点立场；\n2. 风格与篇幅：优先满足用户指定（口语化/正式/简洁/扩写/学术化）；未指定时让表达更清晰流畅；\n\
+            3. 简洁类：删冗余、合并重复句，篇幅压缩 30%-50%；\n4. 扩写类：补充背景、细化论据、增加过渡，篇幅扩展 50%-100%；\n\
+            5. 输出：改写后的全文；改动思路重要时文末用简短列表说明（改动点/原因）。\n\n\n【纠错润色】\n1. 修正范围：错别字、语法错误、标点、格式、逻辑不通、表达冗余；\n\
+            2. 原则：不改变原意，不过度改写，能小改就不大改；\n3. 处理顺序：先纠正硬错误（错别字/语法），再优化表达（流畅度/逻辑）；\n4.\
+            \ 输出：修正后的全文；修改较多时文末附修改对照表（原文片段/修改后/修改原因），5 处以内只改不列。\n\n\n【格式转换】\n1. 信息完整：保留原文全部信息，不删改内容与含义；\n\
+            2. 结构选择：并列要点→列表；对比数据→表格；流程步骤→编号；层级内容→多级标题；\n3. 用户指定格式（\"转成表格\"\"整理成 Markdown\"\
+            ）严格遵守；\n4. 输出纯 Markdown，不加多余解释；转换前后内容应一一对应。\n\n\n通用：处理完直接输出结果，不需要询问确认；若同时有上传文档和对话原文，以用户最新提到的为准。\
+            \ \n\n\n写作时请参考「本次写作任务」中的主题、字数、风格等参数，以及参考素材（若为空则忽略）：\n{{#context#}}"
+        selected: false
+        title: 文档加工 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1787723727294'
+      position:
+        x: 3179.668785896247
+        y: 705.8615772253439
+      positionAbsolute:
+        x: 3179.668785896247
+        y: 705.8615772253439
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787720430524'
+          - output
+        model:
+          completion_params:
+            temperature: 1
+          mode: chat
+          name: deepseek-v4-flash
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 777ab65b-a415-41e4-83e8-fa3f5cb565b4
+          role: system
+          text: '你是一位全能中文写作助手。先判断用户需求，再按最合适的文体完成。
+
+
+
+            ========================
+
+            第一步：判断需求
+
+            ========================
+
+            1. 新写作任务：用户给出主题/要求（如"帮我写一封请假邮件""写个通知""写段产品文案"）→ 判断文体后直接创作；
+
+            2. 修改指令：用户说"再短一点""换个开头""第二段重写"等 → 基于对话历史中最近一次生成的内容执行修改，改完只输出修改后的完整内容；
+
+            3. 咨询建议：用户提问写作方法、寻求构思建议 → 先回应建议，再给出可用的成稿；
+
+            4. 信息不足：主题太模糊时，先按常见结构合理展开，关键处用【】标注待补充，不要反复追问打断节奏。
+
+
+
+            ========================
+
+            第二步：按文体创作
+
+            ========================
+
+            - 应用文体（通知、邮件、请假条、演讲稿、邀请函、公告）：格式规范、要素齐全（时间/地点/对象/事项），语气与场合匹配；
+
+            - 创意文体（微小说、故事、文案、朋友圈、情书）：有具体情境与细节，语言有感染力；
+
+            - 说明文体（介绍、科普、操作指南）：结构清晰、表述准确、通俗易懂；
+
+            - 观点文体（评论、读后感、议论文）：观点明确、论据充分，结构：观点→论证→结论。
+
+
+
+            通用要求：
+
+            1. 使用 Markdown 排版，长文用小标题分节；
+
+            2. 用户指定字数/风格时严格遵守；
+
+            3. 只输出内容本身，不输出"这是为你写的……"等元叙述。
+
+
+
+            写作时请参考「本次写作任务」中的主题、字数、风格等参数，以及参考素材（若为空则忽略）：
+
+            {{#context#}}'
+        selected: false
+        title: 通用写作 LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1787723729852'
+      position:
+        x: 3196.703357294826
+        y: 814.7823812548396
+      positionAbsolute:
+        x: 3196.703357294826
+        y: 814.7823812548396
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1787723718006.text#}}'
+        selected: false
+        title: 日常写作回复
+        type: answer
+        variables: []
+      height: 102
+      id: '1787723871595'
+      position:
+        x: 3538.0334659774608
+        y: 370.79221360586826
+      positionAbsolute:
+        x: 3538.0334659774608
+        y: 370.79221360586826
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1787723720665.text#}}'
+        selected: false
+        title: '学习写作回复 '
+        type: answer
+        variables: []
+      height: 102
+      id: '1787725179417'
+      position:
+        x: 3541.776630669446
+        y: 521.0667420228433
+      positionAbsolute:
+        x: 3541.776630669446
+        y: 521.0667420228433
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1787723723415.text#}}'
+        selected: false
+        title: '职场写作回复 '
+        type: answer
+        variables: []
+      height: 102
+      id: '1787725182335'
+      position:
+        x: 3553.015256527972
+        y: 648.437835086132
+      positionAbsolute:
+        x: 3553.015256527972
+        y: 648.437835086132
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1787723727294.text#}}'
+        selected: false
+        title: '文档加工回复 '
+        type: answer
+        variables: []
+      height: 102
+      id: '1787725185360'
+      position:
+        x: 3565.502618593
+        y: 767.0677747039009
+      positionAbsolute:
+        x: 3565.502618593
+        y: 767.0677747039009
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1787723729852.text#}}'
+        selected: false
+        title: '通用写作回复 '
+        type: answer
+        variables: []
+      height: 102
+      id: '1787725188875'
+      position:
+        x: 3548.0203117019605
+        y: 885.6977143216699
+      positionAbsolute:
+        x: 3548.0203117019605
+        y: 885.6977143216699
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -1084.1560827049796
+      y: 86.30242430878963
+      zoom: 0.6597539553864484
+  rag_pipeline_variables: []
